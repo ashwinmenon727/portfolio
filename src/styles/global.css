@@ -277,6 +277,9 @@ a:focus-visible {
 .mobile-nav-inner {
   display: flex;
   flex-direction: column;
+  max-height: calc(100svh - 4rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 1rem var(--space-page) 1.5rem;
   gap: 0.5rem;
 }
