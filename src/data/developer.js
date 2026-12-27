@@ -28,7 +28,7 @@ export const developer = {
     "I'm a Computer Science Engineering student and AI-assisted developer who enjoys turning ideas into working products. I use modern development tools and AI coding workflows to prototype, build, debug, and ship applications quickly — from full-stack platforms and AI assistants to interactive React experiences.",
   aboutStatement: "I BUILD THINGS. I LEARN FAST. I SHIP PRODUCTS.",
   stats: [
-    { label: 'Projects', value: 4, suffix: '+' },
+    { label: 'Projects', value: 8, suffix: '+' },
     { label: 'Technologies', value: 15, suffix: '+' },
     { label: 'Internships', value: 2, suffix: '' },
     { label: 'Seeking', value: 'Opportunities', suffix: '' },
@@ -78,8 +78,9 @@ export const sections = [
   { id: 'about', label: 'About' },
   { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
-  { id: 'services', label: 'Services' },
   { id: 'skills', label: 'Skills' },
+  { id: 'github', label: 'GitHub' },
+  { id: 'services', label: 'Services' },
   { id: 'contact', label: 'Contact' },
 ];
 

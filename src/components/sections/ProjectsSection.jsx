@@ -45,9 +45,11 @@ function ProjectCard({ project, index, isFeatured, onSelect }) {
         <a href={project.github} target="_blank" rel="noreferrer" className="btn-secondary-sm">
           <Github size={14} /> GitHub
         </a>
-        <a href={project.demo} target="_blank" rel="noreferrer" className="btn-primary-sm">
-          <ExternalLink size={14} /> Live Demo
-        </a>
+        {project.demo && (
+          <a href={project.demo} target="_blank" rel="noreferrer" className="btn-primary-sm">
+            <ExternalLink size={14} /> Live Demo
+          </a>
+        )}
       </div>
     </motion.article>
   );
@@ -90,9 +92,11 @@ function ProjectModal({ project, onClose }) {
           <a href={project.github} target="_blank" rel="noreferrer" className="btn-secondary-sm">
             <Github size={16} /> View GitHub
           </a>
-          <a href={project.demo} target="_blank" rel="noreferrer" className="btn-primary-sm">
-            <ExternalLink size={16} /> Live Demo
-          </a>
+          {project.demo && (
+            <a href={project.demo} target="_blank" rel="noreferrer" className="btn-primary-sm">
+              <ExternalLink size={16} /> Live Demo
+            </a>
+          )}
         </div>
       </motion.article>
     </motion.div>

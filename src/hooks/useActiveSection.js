@@ -4,27 +4,41 @@ export function useActiveSection(sectionIds) {
   const [activeSection, setActiveSection] = useState(sectionIds[0]);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    let frameId;
 
-        if (visible) {
-          setActiveSection(visible.target.id);
+    const update = () => {
+      frameId = undefined;
+      const marker = window.innerHeight * 0.35;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      let current = sectionIds[0];
+
+      sectionIds.forEach((id) => {
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top <= marker) {
+          current = id;
         }
-      },
-      { rootMargin: '-30% 0px -55% 0px', threshold: [0.08, 0.2, 0.4] },
-    );
+      });
 
-    sectionIds.forEach((id) => {
-      const section = document.getElementById(id);
-      if (section) {
-        observer.observe(section);
+      setActiveSection(atBottom ? sectionIds[sectionIds.length - 1] : current);
+    };
+
+    const onScroll = () => {
+      if (frameId === undefined) {
+        frameId = requestAnimationFrame(update);
       }
-    });
+    };
 
-    return () => observer.disconnect();
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (frameId !== undefined) {
+        cancelAnimationFrame(frameId);
+      }
+    };
   }, [sectionIds]);
 
   return activeSection;
