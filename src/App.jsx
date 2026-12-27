@@ -14,6 +14,14 @@ import { AmbientBackground } from './components/ui/AmbientBackground.jsx';
 const ProjectsSection = lazy(() => import('./components/sections/ProjectsSection.jsx').then((module) => ({ default: module.ProjectsSection })));
 const TechStackSection = lazy(() => import('./components/sections/TechStackSection.jsx').then((module) => ({ default: module.TechStackSection })));
 
+const fallbackRepos = projects.map((project) => ({
+  id: project.github,
+  name: project.github.split('/').pop(),
+  html_url: project.github,
+  description: project.title,
+  language: project.stack[0],
+}));
+
 function GitHubSection({ username }) {
   const [repos, setRepos] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -29,12 +37,13 @@ function GitHubSection({ username }) {
         }
 
         const data = await response.json();
+        const ownRepos = data.filter((repo) => !repo.fork);
         if (!ignore) {
-          setRepos(data.filter((repo) => !repo.fork));
+          setRepos(ownRepos.length > 0 ? ownRepos : fallbackRepos);
         }
-      } catch (error) {
+      } catch {
         if (!ignore) {
-          setRepos([]);
+          setRepos(fallbackRepos);
         }
       } finally {
         if (!ignore) {
@@ -68,12 +77,14 @@ function GitHubSection({ username }) {
             <a className="minimal-github-card" key={repo.id} href={repo.html_url} target="_blank" rel="noreferrer">
               <div className="github-card-header">
                 <span className="github-repo-name">{repo.name}</span>
-                <span className="github-repo-stars">★ {repo.stargazers_count}</span>
+                {repo.stargazers_count !== undefined && (
+                  <span className="github-repo-stars">★ {repo.stargazers_count}</span>
+                )}
               </div>
               <p className="github-repo-desc">{repo.description || 'Repository details coming soon.'}</p>
               <div className="github-meta-row">
                 <span>{repo.language || 'Code'}</span>
-                <span>{repo.forks_count} forks</span>
+                {repo.forks_count !== undefined && <span>{repo.forks_count} forks</span>}
               </div>
             </a>
           ))
@@ -89,7 +100,7 @@ function GitHubSection({ username }) {
 
 function App() {
   const mainRef = useRef(null);
-  const [theme, setTheme] = useState('light');
+  const [theme, setTheme] = useState(() => (localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light'));
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
